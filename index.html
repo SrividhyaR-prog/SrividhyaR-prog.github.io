@@ -2,336 +2,449 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Srividhya R | AI/ML Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Srividhya R, AI Engineer</title>
+<meta name="description" content="Srividhya R, AI Engineer building agentic AI, RAG, and LLM systems for legal document review and compliance.">
+<meta name="claude:search" content="Portfolio of Srividhya R, AI engineer. Agentic AI, RAG pipelines, LangGraph multi-agent workflows, MCP prototyping, legal contract review, compliance auditing, and Dynamics 365 CRM work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #1f3864;
-    --navy-light: #2c4a80;
-    --gray: #5a6472;
-    --body: #333333;
-    --bg: #f7f8fa;
-    --card: #ffffff;
-    --border: #e3e6ea;
-    --accent: #3b6ea5;
+    --bg: #0c0e12;
+    --panel: #12151b;
+    --line: #232832;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --amber: #f2a93b;
+    --green: #3ddc97;
+    color-scheme: dark;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
-    color: var(--body);
+    margin: 0;
     background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; }
 
-  header.hero {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: #fff;
-    padding: 64px 24px 56px;
-    text-align: center;
-  }
-  header.hero h1 { font-size: 2.4rem; letter-spacing: 0.5px; }
-  header.hero p.tagline {
-    margin-top: 10px;
-    font-size: 1.1rem;
-    color: #cdd8ea;
-    font-weight: 500;
-  }
-  header.hero .contact-row {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    font-size: 0.95rem;
-  }
-  header.hero .contact-row a { color: #e7edf7; }
-  header.hero .contact-row span.sep { color: #7f93b8; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
 
-  nav {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    z-index: 10;
+  /* Top nav */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(12, 14, 18, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  nav ul {
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    padding: 14px 12px;
-    flex-wrap: wrap;
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+  .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; }
+  .logo b { color: var(--amber); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; }
+  .nav ul a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .nav ul a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text); background: transparent;
   }
-  nav a {
-    color: var(--navy);
-    font-weight: 600;
-    font-size: 0.92rem;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
-  nav a:hover { text-decoration: none; color: var(--accent); }
+  .btn:hover { border-color: var(--amber); color: var(--amber); }
+  .btn.primary { background: var(--amber); border-color: var(--amber); color: #15110a; }
+  .btn.primary:hover { background: #ffbb55; color: #15110a; }
 
-  main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 52px 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
-  section h2 {
-    color: var(--navy);
-    font-size: 1.5rem;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  /* Hero */
+  .hero { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); padding: 32px 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1px solid #1f4a3b; background: #0f2620; color: var(--green);
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.82rem; letter-spacing: 0.04em;
   }
-  section h2::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border);
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .hero h1 {
+    margin: 28px 0 18px;
+    font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .hero h1 b { color: var(--amber); font-weight: 800; }
+  .role {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    color: var(--muted);
+    font-size: 0.98rem;
+    margin: 0 0 26px;
+  }
+  .role i { font-style: normal; color: var(--amber); }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 54ch; margin: 0 0 34px; }
+  .lede strong { color: var(--text); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .meta {
+    margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 26px;
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.85rem; color: var(--muted);
   }
 
-  #about p { font-size: 1.02rem; max-width: 760px; }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
+  .photo {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    height: min(calc(100vh - 150px), 620px);
+    height: min(calc(100svh - 150px), 620px);
+    width: auto;
+    aspect-ratio: 4 / 5;
+    justify-self: end;
   }
-  .skill-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-  }
-  .skill-card h3 {
-    color: var(--navy);
-    font-size: 0.95rem;
-    margin-bottom: 8px;
-  }
-  .skill-card p { font-size: 0.9rem; color: var(--gray); }
-
-  .job {
-    margin-bottom: 34px;
-  }
-  .job:last-child { margin-bottom: 0; }
-  .job-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .job-header h3 { color: var(--navy); font-size: 1.1rem; }
-  .job-header .meta { color: var(--gray); font-size: 0.88rem; font-style: italic; }
-  .job ul { margin: 10px 0 0 20px; }
-  .job li { margin-bottom: 6px; font-size: 0.95rem; }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .project-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-  }
-  .project-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 8px; }
-  .project-card p { font-size: 0.92rem; color: var(--body); flex: 1; }
-  .project-card .repo-link {
-    margin-top: 14px;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .project-card .stack {
-    margin-top: 10px;
-    font-size: 0.78rem;
-    color: var(--gray);
-    letter-spacing: 0.2px;
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .photo::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(12,14,18,0.55), transparent 40%);
+    pointer-events: none;
   }
 
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  @media (max-width: 640px) {
-    .two-col { grid-template-columns: 1fr; }
-    header.hero h1 { font-size: 1.9rem; }
-  }
+  /* Stats */
+  .stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stats div { padding: 30px 0; }
+  .stats div + div { border-left: 1px solid var(--line); padding-left: 32px; }
+  .stats strong { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
+  .stats span { color: var(--muted); font-size: 0.92rem; }
 
-  #certifications ul, #education .degree { list-style: none; }
-  #certifications li {
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 0.95rem;
-  }
-  #certifications li:last-child { border-bottom: none; }
+  /* Sections */
+  section.block { padding: 96px 0; }
+  .eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--amber); font-size: 0.9rem; margin: 0 0 14px; }
+  h2.title { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px; line-height: 1.1; }
+  .intro { color: var(--muted); max-width: 64ch; margin: 0 0 44px; font-size: 1.05rem; }
 
-  #education .degree h3 { color: var(--navy); font-size: 1.05rem; }
-  #education .degree p { color: var(--gray); font-size: 0.92rem; margin-top: 4px; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 72ch; }
+  .about-grid > div + div { margin-top: 8px; }
+  .about-grid > div, .two-up > *, .stack-grid > *, .cards > * { min-width: 0; max-width: 100%; }
+  .about-grid p, .card p, .card li { overflow-wrap: break-word; }
+  .about-grid p { color: var(--muted); margin: 0 0 16px; }
+  .about-grid p strong { color: var(--text); }
 
-  footer {
-    text-align: center;
-    padding: 40px 24px 56px;
-    color: var(--gray);
-    font-size: 0.88rem;
+  /* Cards */
+  .cards { display: grid; gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 30px;
   }
+  .card .tag { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--amber); font-size: 0.84rem; margin: 0 0 10px; }
+  .card h3 { font-size: 1.4rem; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .card p { color: var(--muted); margin: 0 0 14px; max-width: 72ch; }
+  .card ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+  .card li { margin-bottom: 6px; }
+  .card .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.78rem;
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted);
+  }
+  .card .flow { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .card .flow svg { width: 100%; height: auto; display: block; }
+  .card .flow figcaption { color: var(--muted); font-size: 0.86rem; margin-top: 10px; }
+
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  /* Experience */
+  .job { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px 36px; padding: 34px 0; border-top: 1px solid var(--line); }
+  .job:first-child { border-top: none; padding-top: 0; }
+  .job .when { font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--muted); font-size: 0.85rem; padding-top: 4px; }
+  .job h3 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  .job .org { color: var(--amber); font-size: 0.95rem; margin: 2px 0 14px; }
+  .job ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+  .job li { margin-bottom: 8px; }
+
+  /* Stack */
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stack-grid .card h3 { font-size: 1.05rem; }
+  .stack-chips { display: grid; gap: 26px; }
+  .stack-chips h3 { font-size: 0.98rem; font-weight: 600; color: var(--text); margin: 0 0 12px; }
+  .stack-chips .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack-grid .card p { font-size: 0.95rem; margin: 0; }
+
+  /* Credentials */
+  .creds { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .creds li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .creds li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+
+  /* Contact */
+  .contact { padding: 110px 0 90px; text-align: left; border-top: 1px solid var(--line); }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 20px; max-width: 18ch; }
+  .contact p { color: var(--muted); font-size: 1.08rem; margin: 0 0 30px; }
+  .contact .actions { gap: 12px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 56px; min-height: 0; }
+    .photo { max-width: 420px; width: 100%; height: auto; aspect-ratio: 4 / 5; justify-self: stretch; }
+    .nav ul { display: none; }
+    .about-grid, .two-up { grid-template-columns: 1fr; }
+    .stack-grid { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: 1fr; }
+    .stats div + div { border-left: none; padding-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    section.block { padding: 68px 0; }
+    .card { padding: 22px; }
+    .nav .btn { padding: 10px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <h1>Srividhya R</h1>
-  <p class="tagline">AI/ML Engineer | GenAI, LangChain, LangGraph, Agentic RAG</p>
-  <div class="contact-row">
-    <a href="mailto:vidhyapp2011@gmail.com">vidhyapp2011@gmail.com</a>
-    <span class="sep">|</span>
-    <span>+971 52 782 8101</span>
-    <span class="sep">|</span>
-    <span>Sharjah, UAE</span>
-    <span class="sep">|</span>
-    <a href="https://linkedin.com/in/srividhya-r-ba2b9625a" target="_blank" rel="noopener">LinkedIn</a>
-    <span class="sep">|</span>
-    <a href="https://github.com/SrividhyaR-prog" target="_blank" rel="noopener">GitHub</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Srividhya R<b>.</b></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary" href="mailto:vidhyapp2011@gmail.com">Email me</a>
   </div>
 </header>
 
-<nav>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#education">Education</a></li>
-  </ul>
-</nav>
+<main id="top">
 
-<main>
-
-  <section id="about">
-    <h2>About</h2>
-    <p>AI/ML Engineer with 3+ years of overall experience in the software industry, including 2+ years specializing in Generative AI, LangChain, LangGraph, and Agentic RAG frameworks to build enterprise-grade AI systems. Strong expertise in designing multi-agent LLM workflows, RAG pipelines, and compliance automation systems for legal-tech and document processing use cases. Additionally skilled in CRM development and enterprise workflow automation using MS Dynamics 365, Power Apps, PHP, and SQL.</p>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>AI/ML &amp; GenAI</h3>
-        <p>Generative AI, LLMs, LangChain, LangGraph, Deep Agent, Agentic RAG</p>
+  <div class="wrap hero">
+    <div>
+      <span class="pill">OPEN TO OPPORTUNITIES</span>
+      <h1>Srividhya R<b>.</b></h1>
+      <p class="role">AI Engineer <i>·</i> agentic systems, RAG, and LLM applications</p>
+      <p class="lede">At Vegas Consulting I've built <strong>two agentic AI systems</strong>, MAGI and AURA, for legal document review and compliance. I design the agent workflows, the retrieval pipeline, and the APIs behind them, then support them in production.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">See the work</a>
+        <a class="btn" href="https://github.com/SrividhyaR-prog" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/srividhya-r-ba2b9625a" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-      <div class="skill-card">
-        <h3>Software Development</h3>
-        <p>JavaScript, React, Node.js, Python, SQL, PostgreSQL, API Integrations</p>
+      <div class="meta">
+        <span>Sharjah, UAE</span>
+        <span>Immediate joiner</span>
+        <span>B.E. Computer Science · GPA 7.9</span>
       </div>
-      <div class="skill-card">
-        <h3>CRM Platforms</h3>
-        <p>MS Dynamics CRM, Power Apps, Zoho CRM, WordPress</p>
+    </div>
+    <figure class="photo" style="margin:0;">
+      <img src="srividhya-photo.jpg" alt="Portrait of Srividhya R" width="560" height="700">
+    </figure>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <div><strong>4 yrs</strong><span>in software engineering</span></div>
+      <div><strong>2+ yrs</strong><span>building GenAI and agentic systems</span></div>
+      
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      
+      <h2 class="title">Agents that check each other's work.</h2>
+      <p class="intro">I design agentic AI systems where each agent owns one step, passes structured results on, and verifies the output of the others. Most of this work is in legal-tech and compliance, where a confident wrong answer does real damage.</p>
+      <div class="about-grid">
+        <div>
+          
+          <p>Retrieval quality drives most of the results. I use parent and child chunking so search can match precise clauses while the LLM still gets the surrounding context. Centroid-based pre-selection and exclusion of cover pages and tables of contents cut unnecessary LLM calls.</p>
+        </div>
+        <div>
+          <p>I'm currently prototyping with the <strong>Model Context Protocol (MCP)</strong>, to give LLM agents a standard way to reach external tools and data sources. This work is in progress.</p>
+          
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
-    <h2>Work Experience</h2>
+  <section class="block" id="projects" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      
+      <h2 class="title">Selected work</h2>
+      <p class="intro">Production AI systems for legal and compliance work, plus CRM platforms I've delivered.</p>
 
-    <div class="job">
-      <div class="job-header">
-        <h3>AI/ML Engineer – GenAI</h3>
-        <span class="meta">Vegas Consulting, Dubai, UAE | Apr 2024 – Present</span>
+      <div class="cards">
+        <article class="card">
+          <p class="tag">FastAPI · Claude · LangChain · hybrid retrieval</p>
+          <h3>AURA, agentic compliance auditing</h3>
+          <p>Parallel LLM agents review each clause against compliance requirements. Every finding cites the text it relies on, and those citations are checked before a result is returned.</p>
+          <div class="flow">
+            <svg viewBox="0 0 760 120" role="img" aria-labelledby="flow-title flow-desc">
+              <title id="flow-title">AURA processing pipeline</title>
+              <desc id="flow-desc">Documents are ingested from Google Cloud Storage, chunked into parent and child segments, retrieved with hybrid search, audited by parallel agents, and returned as citation-checked findings.</desc>
+              <g stroke="#232832" stroke-width="1" fill="#12151b">
+                <rect x="2"   y="30" width="136" height="60" rx="10"/>
+                <rect x="170" y="30" width="136" height="60" rx="10"/>
+                <rect x="338" y="30" width="136" height="60" rx="10"/>
+                <rect x="506" y="30" width="136" height="60" rx="10"/>
+                <rect x="624" y="30" width="134" height="60" rx="10"/>
+              </g>
+              <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#e6e9ef" text-anchor="middle">
+                <text x="70"  y="56">GCS ingest</text>
+                <text x="70"  y="75" font-size="12" fill="#9aa3b2">skip cover pages</text>
+                <text x="238" y="56">Parent/child</text>
+                <text x="238" y="75" font-size="12" fill="#9aa3b2">chunking</text>
+                <text x="406" y="56">Hybrid retrieval</text>
+                <text x="406" y="75" font-size="12" fill="#9aa3b2">BM25, vectors, rerank</text>
+                <text x="574" y="56">Parallel auditors</text>
+                <text x="574" y="75" font-size="12" fill="#9aa3b2">Claude agents</text>
+                <text x="691" y="56">Cited findings</text>
+                <text x="691" y="75" font-size="12" fill="#9aa3b2">citations checked</text>
+              </g>
+              <g stroke="#f2a93b" stroke-width="1.4" fill="#f2a93b">
+                <line x1="138" y1="60" x2="168" y2="60"/>
+                <line x1="306" y1="60" x2="336" y2="60"/>
+                <line x1="474" y1="60" x2="504" y2="60"/>
+                <line x1="642" y1="60" x2="622" y2="60"/>
+              </g>
+            </svg>
+            <figcaption>The AURA pipeline, from raw document to verified finding.</figcaption>
+          </div>
+          <div class="chips"><span class="chip">RAG</span><span class="chip">Agents</span><span class="chip">Citations</span></div>
+        </article>
+
+        <article class="card">
+          <p class="tag">LLMs · LangGraph · Deep Agent frameworks</p>
+          <h3>MAGI, AI contract review</h3>
+          <p>Cooperating agents handle email extraction, validation, enrichment, and compliance assessment. The system covers clause extraction, risk assessment, summaries, and question answering over a contract.</p>
+          <div class="chips"><span class="chip">LangGraph</span><span class="chip">Multi-agent</span><span class="chip">Legal-tech</span></div>
+        </article>
+
+        <div class="two-up">
+          <article class="card">
+            <p class="tag">MS Dynamics 365 · payments</p>
+            <h3>Catalina Website</h3>
+            <p>An e-commerce portal connected to Dynamics 365 CRM, with secure payment workflows.</p>
+          </article>
+          <article class="card">
+            <p class="tag">MS Dynamics 365 · dashboards</p>
+            <h3>Novestry and Grids International</h3>
+            <p>CRM solutions for case and complaint management, with workflows and reporting dashboards.</p>
+          </article>
+        </div>
+
+        <article class="card">
+          <p class="tag">Zoho CRM · Zoho Books</p>
+          <h3>Zoho CRM integration</h3>
+          <p>Lead tracking in Zoho CRM connected to financial workflows in Zoho Books.</p>
+        </article>
       </div>
-      <ul>
-        <li>Architected MAGI, an AI Contract Review System leveraging LLMs, LangGraph, and Deep Agent frameworks to automate legal document analysis and compliance checks, enabling clause extraction, risk assessment, summarization, and AI-driven Q&amp;A.</li>
-        <li>Designed and implemented a multi-agent workflow including Email Extraction Processor, Validation Agent, Enrichment Agent, and Compliance Super Agent.</li>
-        <li>Built AURA, an agentic RAG compliance-auditing pipeline (FastAPI, Claude, LangChain) with parallel LLM auditor agents producing citation-grounded findings; validated citations to eliminate hallucinations.</li>
-        <li>Designed hybrid retrieval for AURA (vector similarity, BM25, RRF, cross-encoder reranking) with parent/child chunking, and reduced unnecessary LLM usage through centroid-based clause pre-selection and automatic exclusion of non-substantive content such as tables of contents and cover pages.</li>
-        <li>Owned the AURA pipeline end-to-end from GCS ingestion through retrieval APIs.</li>
-        <li>Built agent-based pipelines integrating APIs and backend systems for end-to-end automation.</li>
-        <li>Improved system accuracy through prompt engineering, evaluation loops, and optimization techniques.</li>
-        <li>Collaborated with consultants and stakeholders to gather requirements and design architecture diagrams.</li>
-        <li>Delivered solutions that significantly reduced manual review time and improved compliance consistency.</li>
+    </div>
+  </section>
+
+  <section class="block" id="stack" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      
+      <h2 class="title">Tools I use</h2>
+      <p class="intro">Grouped by how I use them day to day.</p>
+      <div class="stack-chips">
+        <div>
+          <h3>AI and GenAI</h3>
+          <div class="chips"><span class="chip">LLMs</span><span class="chip">Agentic AI</span><span class="chip">RAG</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Deep Agent</span><span class="chip">Hybrid retrieval</span><span class="chip">Prompt evaluation</span><span class="chip">MCP (prototyping)</span></div>
+        </div>
+        <div>
+          <h3>Software development</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">API integration</span></div>
+        </div>
+        <div>
+          <h3>Business platforms</h3>
+          <div class="chips"><span class="chip">Microsoft Dynamics 365</span><span class="chip">Power Apps</span><span class="chip">Zoho CRM</span><span class="chip">WordPress</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      
+      <h2 class="title">Where I've worked</h2>
+      <p class="intro">Before moving into AI, I spent two years building enterprise applications on Microsoft Dynamics 365, Power Apps, and SQL. That experience shapes how I approach integrations: the data is rarely clean, and the workflow around the model matters as much as the model.</p>
+      <div style="margin-top: 40px;">
+        <div class="job">
+          <div class="when">Apr 2024 to Aug 2026</div>
+          <div>
+            <h3>AI/ML Engineer, GenAI</h3>
+            <p class="org">Vegas Consulting, Dubai, UAE</p>
+            <ul>
+              <li>Led development of MAGI and AURA, two AI systems for legal document analysis and compliance automation.</li>
+              <li>Designed multi-agent workflows covering extraction, validation, enrichment, and compliance auditing, from intake to final report.</li>
+              <li>Built hybrid retrieval combining vector search, BM25, and cross-encoder reranking, which reduced hallucinated findings.</li>
+              <li>Owned the pipeline end to end, from GCS ingestion through retrieval APIs, including backend and third-party integrations.</li>
+              <li>Improved accuracy through prompt engineering and evaluation loops, and worked with consultants to turn compliance rules into architecture.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when">Jun 2022 to Feb 2024</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">NurtureU Technologies</p>
+            <ul>
+              <li>Developed enterprise applications on MS Dynamics CRM, Power Apps, PHP, JavaScript, and SQL.</li>
+              <li>Designed workflows, automation rules, and CRM integrations that streamlined client business processes.</li>
+              <li>Handled data migration, mapping, and transformation for CRM rollouts.</li>
+              <li>Worked across the full cycle: design, development, testing, and deployment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="background" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      
+      <h2 class="title">Credentials</h2>
+      <p class="intro">Certifications and education.</p>
+      <ul class="creds">
+        <li>Building with Claude API</li>
+        <li>AI Fluency: Framework and Foundation</li>
+        <li>MB-910: Microsoft Dynamics 365 Fundamentals</li>
+        <li>Zoho Creator Developer (Associate)</li>
+        <li>B.E., Computer Science, Anna University, Chennai (2008 to 2012), GPA 7.9 / 10</li>
       </ul>
     </div>
-
-    <div class="job">
-      <div class="job-header">
-        <h3>Software Engineer</h3>
-        <span class="meta">NurtureU Technologies | Jun 2022 – Feb 2024</span>
-      </div>
-      <ul>
-        <li>Developed and maintained enterprise applications using MS Dynamics CRM, Power Apps, PHP, JavaScript, and SQL.</li>
-        <li>Designed workflows, automation rules, and CRM integrations to streamline business processes.</li>
-        <li>Built and optimized web applications and portals with secure authentication and data handling.</li>
-        <li>Executed data migration, mapping, and transformation for CRM implementations.</li>
-        <li>Contributed across the full SDLC including design, development, testing, and deployment.</li>
-      </ul>
-    </div>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects-grid">
-
-      <div class="project-card">
-        <h3>MAGI – AI Contract Review</h3>
-        <p>Architected an AI contract review system using LLMs, LangGraph, and Deep Agent frameworks for legal document analysis and compliance checks. Multi-agent workflow (Email Extraction, Validation, Enrichment, Compliance Super Agent) enabling clause extraction, risk assessment, summarization, and AI-driven Q&amp;A.</p>
-        <p class="stack">LLMs · LangGraph · Deep Agent frameworks</p>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      
+      <h2>Let's build something that holds up to scrutiny.</h2>
+      <p>Open to AI engineering roles and available to start immediately.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:vidhyapp2011@gmail.com">vidhyapp2011@gmail.com</a>
+        <a class="btn" href="tel:+971527828101">+971 52 782 8101</a>
+        <a class="btn" href="https://linkedin.com/in/srividhya-r-ba2b9625a" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-
-      <div class="project-card">
-        <h3>AURA – Document Analysis Engine</h3>
-        <p>Agentic RAG compliance-auditing pipeline (FastAPI, Claude, LangChain) with parallel LLM auditor agents producing citation-grounded findings. Hybrid retrieval (vector similarity, BM25, RRF, cross-encoder reranking) with parent/child chunking, owned end-to-end from GCS ingestion through retrieval APIs.</p>
-        <p class="stack">FastAPI · Claude · LangChain · Agentic RAG</p>
-      </div>
-
-      <div class="project-card">
-        <h3>Catalina Website – D365 CRM</h3>
-        <p>Built an e-commerce portal integrated with Microsoft Dynamics 365 CRM with secure payment workflows.</p>
-        <p class="stack">MS Dynamics 365 · CRM · Payments</p>
-      </div>
-
-      <div class="project-card">
-        <h3>Novestry / Grids International</h3>
-        <p>Designed D365 CRM solutions for case/complaint management, workflows, and reporting dashboards.</p>
-        <p class="stack">MS Dynamics 365 · CRM · Dashboards</p>
-      </div>
-
-      <div class="project-card">
-        <h3>Zoho CRM Integration (B_Naturl)</h3>
-        <p>Integrated Zoho CRM with Zoho Books to improve lead tracking and financial workflow.</p>
-        <p class="stack">Zoho CRM · Zoho Books</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="certifications">
-    <h2>Certifications</h2>
-    <ul>
-      <li>Building with Claude API</li>
-      <li>AI Fluency: Framework and Foundation</li>
-      <li>MB-910: Microsoft Dynamics 365 Fundamentals</li>
-      <li>Zoho Creator Developer (Associate)</li>
-    </ul>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <div class="degree">
-      <h3>B.E, Computer Science</h3>
-      <p>Anna University, Chennai, India · GPA: 7.9 / 10</p>
     </div>
   </section>
 
 </main>
 
 <footer>
-  Srividhya R · vidhyapp2011@gmail.com · +971 52 782 8101 · Sharjah, UAE
+  <div class="wrap">
+    <span>Srividhya R</span>
+    <span>AI Engineer · Sharjah, UAE</span>
+  </div>
 </footer>
 
 </body>
