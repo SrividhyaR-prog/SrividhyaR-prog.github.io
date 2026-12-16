@@ -66,7 +66,7 @@
   .lede strong { color: var(--text); font-weight: 700; }
   .meta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.82rem; color: var(--muted); }
 
-  .photo-col { display: grid; gap: 16px; justify-items: end; }
+  .photo-col { display: grid; gap: 16px; justify-items: end; position: relative; }
   .photo { width: 100%; max-width: 330px; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
@@ -198,6 +198,28 @@
     .flow svg .nodes rect { animation: none; }
     .flow svg .dot { display: none; }
   }
+  /* Expertise cards: icon tile and green USED IN label */
+  .skill .icon { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #13221f; display: grid; place-items: center; color: var(--green); margin-bottom: 18px; }
+  .skill .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .skill .used b { display: block; color: var(--green); font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-bottom: 6px; }
+  /* Section labels */
+  .eyebrow { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); margin: 0 0 14px; }
+  .eyebrow span { color: var(--green); }
+  /* Robot mascot and card hover */
+  .bot { position: absolute; right: -14px; top: -34px; width: 70px; z-index: 2; animation: bot-float 3.2s ease-in-out infinite; }
+  .bot svg { width: 100%; height: auto; display: block; }
+  .bot .eye { transform-box: fill-box; transform-origin: center; animation: bot-blink 4s infinite; }
+  .bot .antenna { animation: bot-pulse 1.6s ease-in-out infinite; }
+  @keyframes bot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes bot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+  @keyframes bot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .skill { transition: transform 0.2s ease, border-color 0.2s ease; }
+  .skill:hover { transform: translateY(-3px); border-color: var(--amber); }
+  @media (prefers-reduced-motion: reduce) {
+    .bot, .bot .eye, .bot .antenna { animation: none; }
+    .skill { transition: none; }
+    .skill:hover { transform: none; }
+  }
   /* Agent trace animation: each step appears in turn, the status dot pulses, the last line blinks */
   .trace .head::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; animation: trace-pulse 1.6s ease-in-out infinite; }
   .trace .row { opacity: 0; animation: trace-in 0.5s ease forwards; }
@@ -258,6 +280,7 @@
     </div>
 
     <div class="photo-col">
+      <div class="bot" aria-hidden="true"><svg viewBox="0 0 64 64"><line x1="32" y1="14" x2="32" y2="8" stroke="#3ddc97" stroke-width="2"/><circle class="antenna" cx="32" cy="6" r="3" fill="#f2a93b"/><rect x="12" y="14" width="40" height="30" rx="9" fill="#13221f" stroke="#3ddc97" stroke-width="2"/><circle class="eye" cx="24" cy="28" r="4" fill="#3ddc97"/><circle class="eye" cx="40" cy="28" r="4" fill="#3ddc97"/><path d="M26 37h12" stroke="#3ddc97" stroke-width="2" stroke-linecap="round"/><rect x="18" y="46" width="28" height="12" rx="4" fill="#13221f" stroke="#3ddc97" stroke-width="2"/></svg></div>
       <figure class="photo" style="margin:0;">
         <img src="srividhya-photo.jpg" alt="Portrait of Srividhya R" width="560" height="700">
       </figure>
@@ -283,6 +306,7 @@
 
   <section class="block" id="work">
     <div class="wrap">
+      <p class="eyebrow">// 01 · <span>WORK</span></p>
       <h2 class="title">Selected work</h2>
       <p class="intro">Agentic AI systems for legal and compliance work, plus a prototype booking assistant.</p>
 
@@ -449,39 +473,41 @@
 
   <section class="block" id="expertise">
     <div class="wrap">
+      <p class="eyebrow">// 02 · <span>EXPERTISE</span></p>
       <h2 class="title">Expertise</h2>
       <p class="intro">What I use, and the projects where I used it.</p>
       <div class="skill-grid">
-        <div class="skill">
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span>
           <h3>Agentic AI</h3>
           <p>Multi-agent workflows, tool use, and agents that check each other's output.</p>
           <div class="chips"><span class="chip">LangGraph</span><span class="chip">Deep Agent</span><span class="chip">LangChain</span></div>
           <p class="used"><b>Used in</b> MAGI 360 · AURA</p>
         </div>
-        <div class="skill">
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M12 7v4l-4.5 5M12 11l4.5 5"/></svg></span>
           <h3>RAG and retrieval</h3>
           <p>Hybrid retrieval, reranking, chunking strategies, and citation validation.</p>
           <div class="chips"><span class="chip">pgvector</span><span class="chip">BM25</span><span class="chip">Reranking</span></div>
           <p class="used"><b>Used in</b> AURA</p>
         </div>
-        <div class="skill">
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 12h0"/></svg></span>
           <h3>LLMs</h3>
           <p>Prompt engineering, evaluation loops, and model integration.</p>
           <div class="chips"><span class="chip">Claude</span><span class="chip">Gemini</span><span class="chip">Prompt evaluation</span></div>
           <p class="used"><b>Used in</b> MAGI 360 · AURA</p>
         </div>
-        <div class="skill">
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span>
           <h3>Backend</h3>
           <p>APIs and data pipelines that connect models to real systems.</p>
           <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div>
           <p class="used"><b>Used in</b> AURA and enterprise applications</p>
         </div>
-        <div class="skill">
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span>
           <h3>Frontend and apps</h3>
           <p>Web applications and portals with secure authentication and data handling.</p>
           <div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span></div>
           <p class="used"><b>Used in</b> NurtureU enterprise applications</p>
         </div>
+        <div class="skill"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2M8 8v8M12 5v14M16 9v6M20 12h0"/></svg></span><h3>Speech AI</h3><p>Speech-to-text and text-to-speech for voice-enabled assistants.</p><div class="chips"><span class="chip">Whisper</span><span class="chip">gTTS</span><span class="chip">Speech-to-text</span><span class="chip">Text-to-speech</span></div><p class="used"><b>Used in</b> Voice Booking Assistant (prototype)</p></div>
         <div class="skill" style="grid-column: 1 / -1;">
           <h3>Currently exploring</h3>
           <p>The Model Context Protocol (MCP), through hands-on proof-of-concept builds that give LLM agents a standard way to reach external tools and data.</p>
@@ -493,6 +519,7 @@
 
   <section class="block" id="experience">
     <div class="wrap">
+      <p class="eyebrow">// 03 · <span>EXPERIENCE</span></p>
       <h2 class="title">Experience</h2>
       <p class="intro">Focused on AI engineering since April 2024. Before that, I was a Software Engineer building enterprise applications with JavaScript, PHP, and SQL.</p>
 
@@ -541,6 +568,7 @@
 
   <section class="block" id="hire">
     <div class="wrap">
+      <p class="eyebrow">// 04 · <span>HIRE</span></p>
       <h2 class="title">Hire me</h2>
       <p class="intro">Open to AI engineering roles, based in Sharjah, UAE, and available for immediate joining. Pick how you'd like to work together, add a line about the problem, and your email app opens with a ready-to-send brief.</p>
       <div class="hire-grid">
